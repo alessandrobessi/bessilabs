@@ -247,7 +247,7 @@ td.num, th.num, td[align="right"], th[align="right"] { text-align: right; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
 
-/* Notice used on archived pages */
+/* Notice box (e.g. on Principles) */
 .notice {
   padding: var(--space-3) var(--space-4);
   background: var(--surface);

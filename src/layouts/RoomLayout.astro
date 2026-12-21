@@ -9,10 +9,9 @@ interface Props {
 const { room } = Astro.props;
 ---
 
-<BaseLayout title={`${room.name} (archive)`} description={room.description}>
+<BaseLayout title={room.name} description={room.description}>
   <div class="container">
     <header class="page-head">
-      <p class="meta"><a href="/archive">Archive</a> / Room</p>
       <h1>{room.name}</h1>
       <p>{room.description}</p>
     </header>

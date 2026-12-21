@@ -1,4 +1,4 @@
-/* Long-form reading: notes, reports, archived essays. */
+/* Long-form reading: notes, reports, earlier essays. */
 .prose { max-width: var(--reading-max); }
 
 .prose > :first-child { margin-top: 0; }

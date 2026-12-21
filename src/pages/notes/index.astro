@@ -19,12 +19,5 @@ const notes = (await getCollection('notes')).filter((n) => isListed(n) && isEngi
     {notes.length === 0
       ? <p class="muted">No engineering notes have been published yet.</p>
       : <ul class="row-list" role="list">{notes.map((note) => <li><NoteRow note={note} /></li>)}</ul>}
-    <p class="meta archive-pointer">
-      Earlier writing on music, chess, training and philosophy is in the <a href="/archive">archive</a>.
-    </p>
   </div>
 </BaseLayout>
-
-<style>
-  .archive-pointer { margin-top: var(--space-5); }
-</style>

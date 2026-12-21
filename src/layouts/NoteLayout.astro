@@ -30,7 +30,7 @@ const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commi
       <p class="meta note__crumb">
         {engineering
           ? <a href="/notes">Notes</a>
-          : <><a href="/archive">Archive</a>{roomData && <> / <a href={`/rooms/${room}`}>{roomData.name}</a></>}</>}
+          : roomData && <a href={`/rooms/${room}`}>{roomData.name}</a>}
       </p>
       <h1 class="note__title">{title}</h1>
       <p class="lead note__summary">{summary}</p>
@@ -50,14 +50,6 @@ const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commi
         {commit && (<><dt>Commit</dt><dd>{commitURL ? <a href={commitURL}><code>{commit.slice(0, 12)}</code></a> : <code>{commit}</code>}</dd></>)}
         {data && (<><dt>Data</dt><dd><a href={data}>{data.replace(/^https?:\/\//, '')}</a></dd></>)}
       </dl>
-      {!engineering && (
-        <div class="notice note__notice">
-          <p>
-            This is earlier multidisciplinary writing, kept in the <a href="/archive">archive</a>.
-            Current work focuses on distributed systems and performance engineering.
-          </p>
-        </div>
-      )}
     </header>
 
     <div class="prose">
@@ -67,7 +59,7 @@ const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commi
     <footer class="note__foot meta">
       {engineering
         ? <a href="/notes">All engineering notes</a>
-        : <a href="/archive">Back to the archive</a>}
+        : roomData && <a href={`/rooms/${room}`}>More from {roomData.name}</a>}
     </footer>
   </article>
 </BaseLayout>
@@ -84,7 +76,6 @@ const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commi
   .note__title { margin-bottom: var(--space-3); }
   .note__summary { color: var(--muted); margin-bottom: var(--space-4); }
   .note__facts { margin: 0; }
-  .note__notice { margin-top: var(--space-4); }
   .note__foot {
     max-width: var(--reading-max);
     margin-top: var(--space-6);

@@ -9,12 +9,11 @@ const notes = (await getCollection('notes')).filter(isListed);
 const rooms = ROOMS.map((room) => ({ room, count: notes.filter((n) => n.data.room === room.slug).length }));
 ---
 
-<BaseLayout title="Rooms (archive)" description="The six original rooms of Bessi Labs, kept in the archive.">
+<BaseLayout title="Rooms" description="The six original rooms of Bessi Labs.">
   <div class="container">
     <header class="page-head">
-      <p class="meta"><a href="/archive">Archive</a></p>
       <h1>Rooms</h1>
-      <p>The six original rooms of the lab. They are kept as an archive of earlier multidisciplinary work.</p>
+      <p>The six original rooms of the lab and their earlier multidisciplinary writing.</p>
     </header>
     <ul class="card-grid" role="list">
       {rooms.map(({ room, count }) => <li><RoomCard room={room} count={count} /></li>)}
