@@ -1,98 +1,66 @@
-/* Prose: styles for MDX content in NoteLayout */
-.prose {
-  max-width: var(--measure);
-}
+/* Long-form reading: notes, reports, archived essays. */
+.prose { max-width: var(--reading-max); }
 
-.prose h1,
+.prose > :first-child { margin-top: 0; }
+
 .prose h2,
 .prose h3,
 .prose h4 {
-  margin-top: 2em;
-  margin-bottom: 0.6em;
+  position: relative;
+  scroll-margin-top: var(--space-4);
+}
+.prose h2 { margin-top: var(--space-6); }
+.prose h3 { margin-top: var(--space-5); }
+.prose h4 { margin-top: var(--space-4); }
+
+.prose .heading-anchor {
+  margin-left: var(--space-2);
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+}
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.prose .heading-anchor:focus-visible { opacity: 1; }
+@media (hover: none) {
+  .prose .heading-anchor { opacity: 0.6; }
 }
 
-.prose h2 {
-  font-size: 1.6rem;
-  border-bottom: 1px solid var(--color-border-light);
-  padding-bottom: 0.3em;
-}
+.prose li > ul,
+.prose li > ol { margin-top: var(--space-1); margin-bottom: 0; }
 
-.prose h3 {
-  font-size: 1.25rem;
-  color: var(--color-text-muted);
-}
+.prose img { border-radius: var(--radius); border: var(--border-width) solid var(--border); }
 
-.prose > *:first-child {
-  margin-top: 0;
-}
-
-.prose p + blockquote,
-.prose blockquote + p {
-  margin-top: 1.5em;
-}
-
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-  margin: 1.5rem 0;
-}
-
-.prose th {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  text-align: left;
-  padding: 0.5em 0.75em;
-  border-bottom: 2px solid var(--color-border);
-  color: var(--color-text-muted);
-}
-
-.prose td {
-  padding: 0.5em 0.75em;
-  border-bottom: 1px solid var(--color-border-light);
-  vertical-align: top;
-}
-
-.prose tr:last-child td {
-  border-bottom: none;
-}
-
-/* Footnotes */
-.prose .footnotes {
-  margin-top: var(--space-lg);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--color-border);
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-}
-
-.prose .footnotes ol {
-  padding-left: 1.25em;
-}
-
-.prose .footnotes p {
-  margin-bottom: 0.5em;
-}
-
-/* Lead paragraph */
-.prose .lead {
-  font-size: 1.15rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  margin-bottom: 2em;
-}
-
-/* Image captions */
+/* Code, tables and figures may use the full container width. */
+.prose pre,
+.prose table,
 .prose figure {
-  margin: 2rem 0;
+  margin-block: var(--space-4);
 }
 
+/* Tables scroll horizontally on narrow screens instead of overflowing the page. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose figure { margin-inline: 0; }
 .prose figcaption {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-faint);
-  text-align: center;
-  margin-top: 0.5rem;
+  margin-top: var(--space-2);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.prose .footnotes {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
 }

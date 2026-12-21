@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { status: 'published', title: 'Current', blurb: 'Public implementations with source code and accompanying writing.' },
+  { status: 'experimental', title: 'Experimental', blurb: 'Work in progress; interfaces and results may change.' },
+  { status: 'historical', title: 'Historical', blurb: 'Earlier small tools, kept for reference. Not actively maintained.' },
+] as const;
+---
+
+<BaseLayout
+  title="Projects"
+  description="Public implementations from Bessi Labs: source code for systems, performance and numerical computation work."
+>
+  <div class="container">
+    <header class="page-head">
+      <h1>Projects</h1>
+      <p>Public implementations. Every entry links to its source code; nothing listed here is a planned or private project.</p>
+    </header>
+
+    {groups.map(({ status, title, blurb }) => {
+      const items = all.filter((p) => p.data.status === status);
+      return items.length > 0 && (
+        <section class="section" aria-labelledby={`group-${status}`}>
+          <h2 id={`group-${status}`}>{title}</h2>
+          <p class="muted reading">{blurb}</p>
+          <ul class="row-list" role="list">
+            {items.map(({ data }) => (
+              <li class="project">
+                <h3><a href={data.github}>{data.title}</a></h3>
+                <p class="project__summary">{data.summary}</p>
+                <dl class="facts">
+                  <dt>Topics</dt><dd>{data.topics.join(', ')}</dd>
+                  <dt>Source</dt><dd><a href={data.github}>{data.github.replace('https://', '')}</a></dd>
+                  {data.report && (<><dt>Write-up</dt><dd><a href={data.report}>Notes on {data.title}</a></dd></>)}
+                  <dt>Started</dt><dd>{data.date.getUTCFullYear()}</dd>
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .section:first-of-type { border-top: var(--border-width) solid var(--border); }
+  .project { padding-block: var(--space-4); }
+  .project h3 { margin-bottom: var(--space-2); }
+  .project__summary { max-width: var(--reading-max); }
+  .project .facts { margin: 0; }
+</style>

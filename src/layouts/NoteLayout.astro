@@ -1,7 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import TagList from '../components/TagList.astro';
 import { ROOMS } from '../lib/rooms';
+import { typeLabel, formatDate } from '../lib/content';
 import '../styles/prose.css';
 
 interface Props {
@@ -12,47 +12,51 @@ interface Props {
   type: string;
   tags: string[];
   summary: string;
-  status: string;
-  featured?: boolean;
+  engineering: boolean;
+  repository?: string;
+  commit?: string;
+  data?: string;
 }
 
-const { title, date, updated, room, type, tags, summary, status } = Astro.props;
-
+const { title, date, updated, room, type, tags, summary, engineering, repository, commit, data } = Astro.props;
 const roomData = ROOMS.find((r) => r.slug === room);
-
-const formattedDate = date.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
-
-const formattedUpdated = updated?.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
+const showUpdated = updated && updated.getTime() !== date.getTime();
+const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commit/${commit}` : undefined;
 ---
 
-<BaseLayout
-  title={title}
-  description={summary}
-  ogType="article"
-  articleDate={date}
->
-  <article class="container container--narrow note-article">
-    <header class="note-header">
-      <div class="note-header__meta">
-        <time datetime={date.toISOString()} class="mono muted note-header__date">{formattedDate}</time>
-        {roomData && (
-          <a href={`/rooms/${room}`} class="room-pill" style={`--pill-tint:${roomData.tint}; --pill-color:${roomData.color}`}>{roomData.name}</a>
+<BaseLayout title={title} description={summary} ogType="article" articleDate={date} articleModified={updated}>
+  <article class="container note">
+    <header class="note__head">
+      <p class="meta note__crumb">
+        {engineering
+          ? <a href="/notes">Notes</a>
+          : <><a href="/archive">Archive</a>{roomData && <> / <a href={`/rooms/${room}`}>{roomData.name}</a></>}</>}
+      </p>
+      <h1 class="note__title">{title}</h1>
+      <p class="lead note__summary">{summary}</p>
+      <dl class="facts note__facts">
+        <dt>Published</dt>
+        <dd><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, 'long')}</time></dd>
+        {showUpdated && (
+          <>
+            <dt>Updated</dt>
+            <dd><time datetime={updated!.toISOString().slice(0, 10)}>{formatDate(updated!, 'long')}</time></dd>
+          </>
         )}
-        <span class="type-label">{type}</span>
-        <span class="status-badge">{status}</span>
-      </div>
-      <h1 class="note-header__title">{title}</h1>
-      <p class="note-header__summary">{summary}</p>
-      {formattedUpdated && updated && updated.getTime() !== date.getTime() && (
-        <p class="mono muted note-header__updated">Updated {formattedUpdated}</p>
+        <dt>Type</dt>
+        <dd>{typeLabel(type)}</dd>
+        {tags.length > 0 && (<><dt>Topics</dt><dd>{tags.join(', ')}</dd></>)}
+        {repository && (<><dt>Repository</dt><dd><a href={repository}>{repository.replace(/^https?:\/\//, '')}</a></dd></>)}
+        {commit && (<><dt>Commit</dt><dd>{commitURL ? <a href={commitURL}><code>{commit.slice(0, 12)}</code></a> : <code>{commit}</code>}</dd></>)}
+        {data && (<><dt>Data</dt><dd><a href={data}>{data.replace(/^https?:\/\//, '')}</a></dd></>)}
+      </dl>
+      {!engineering && (
+        <div class="notice note__notice">
+          <p>
+            This is earlier multidisciplinary writing, kept in the <a href="/archive">archive</a>.
+            Current work focuses on distributed systems and performance engineering.
+          </p>
+        </div>
       )}
     </header>
 
@@ -60,89 +64,34 @@ const formattedUpdated = updated?.toLocaleDateString('en-US', {
       <slot />
     </div>
 
-    <footer class="note-footer">
-      {tags.length > 0 && (
-        <div class="note-footer__tags">
-          <TagList tags={tags} />
-        </div>
-      )}
-      <div class="note-footer__nav">
-        <a href="/notes" class="mono muted">← All notes</a>
-        {roomData && (
-          <a href={`/rooms/${room}`} class="mono muted">More from {roomData.name} →</a>
-        )}
-      </div>
+    <footer class="note__foot meta">
+      {engineering
+        ? <a href="/notes">All engineering notes</a>
+        : <a href="/archive">Back to the archive</a>}
     </footer>
   </article>
 </BaseLayout>
 
 <style>
-  .note-article {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-xl);
+  .note { padding-top: var(--space-7); }
+  .note__head {
+    max-width: var(--reading-max);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: var(--border-width) solid var(--border);
   }
-
-  .note-header {
-    margin-bottom: var(--space-lg);
-    padding-bottom: var(--space-lg);
-    border-bottom: 1px solid var(--color-border);
+  .note__crumb { margin-bottom: var(--space-3); }
+  .note__title { margin-bottom: var(--space-3); }
+  .note__summary { color: var(--muted); margin-bottom: var(--space-4); }
+  .note__facts { margin: 0; }
+  .note__notice { margin-top: var(--space-4); }
+  .note__foot {
+    max-width: var(--reading-max);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--border);
   }
-
-  .note-header__meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    margin-bottom: var(--space-sm);
-    flex-wrap: wrap;
-  }
-
-  .note-header__date {
-    font-size: 0.78rem;
-  }
-
-  .note-header__title {
-    font-size: 2.2rem;
-    margin-top: var(--space-xs);
-    margin-bottom: var(--space-sm);
-    max-width: 22ch;
-  }
-
-  .note-header__summary {
-    font-size: 1.1rem;
-    color: var(--color-text-muted);
-    max-width: var(--measure);
-    margin-bottom: 0;
-    font-style: italic;
-  }
-
-  .note-header__updated {
-    margin-top: var(--space-xs);
-    margin-bottom: 0;
-    font-size: 0.75rem;
-  }
-
-  .note-footer {
-    margin-top: var(--space-lg);
-    padding-top: var(--space-lg);
-    border-top: 1px solid var(--color-border);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-  }
-
-  .note-footer__nav {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-  }
-
-  .note-footer__nav a {
-    font-size: 0.8rem;
-    text-decoration: none;
-  }
-
-  .note-footer__nav a:hover {
-    color: var(--color-text);
+  @media (max-width: 720px) {
+    .note { padding-top: var(--space-6); }
   }
 </style>

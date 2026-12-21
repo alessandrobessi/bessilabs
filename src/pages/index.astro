@@ -1,208 +1,142 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import NoteCard from '../components/NoteCard.astro';
-import RoomCard from '../components/RoomCard.astro';
+import NoteRow from '../components/NoteRow.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import MethodDiagram from '../components/MethodDiagram.astro';
 import { getCollection } from 'astro:content';
-import { ROOMS } from '../lib/rooms';
 import { SITE, SOCIAL } from '../lib/config';
-import { noteURL, noteSlug } from '../lib/content';
+import { isListed, isEngineering, byDateDesc } from '../lib/content';
+import { AREAS } from '../lib/research';
 
-const allNotes = (await getCollection('notes'))
-  .filter((n) => n.data.visibility === 'public')
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const latestNotes = (await getCollection('notes')).filter((n) => isListed(n) && isEngineering(n)).sort(byDateDesc).slice(0, 4);
 
-const featuredNotes = allNotes.filter((n) => n.data.featured);
-const latestNotes = allNotes.slice(0, 5);
-
-const roomsWithLatest = ROOMS.map((room) => {
-  const latest = allNotes.find((n) => n.data.room === room.slug);
-  return {
-    room,
-    latestNote: latest ? { title: latest.data.title, id: noteSlug(latest) } : undefined,
-  };
-});
+const METHOD = [
+  'Define the question.',
+  'Build the smallest useful system.',
+  'Measure under controlled conditions.',
+  'Test correctness and failure behavior.',
+  'Publish results, evidence, and limitations.',
+];
 ---
 
 <BaseLayout>
-  <!-- Hero -->
-  <section class="hero container">
-    <h1 class="hero__name">Bessi Labs</h1>
-    <p class="hero__tagline">{SITE.description}</p>
-    <p class="hero__spine mono">{SITE.spine}</p>
-    <ul class="hero__spectrum" aria-label="Rooms of the lab">
-      {ROOMS.map((room) => (
-        <li>
-          <a href={`/rooms/${room.slug}`}>
-            <span class="hero__spectrum-dot" style={`background-color:${room.color}`}></span>
-            {room.name}
-          </a>
-        </li>
-      ))}
+  <section class="container hero">
+    <div class="hero__text">
+      <p class="eyebrow">{SITE.tagline}</p>
+      <h1>{SITE.descriptor}</h1>
+      <p class="lead hero__intro">
+        An independent engineering laboratory dedicated to understanding how software systems behave under load, scale, and failure.
+      </p>
+      <p class="lead">I build systems, measure their behavior, and document what the evidence shows.</p>
+      <div class="actions">
+        <a class="button button--primary" href="/research">Explore research</a>
+        <a class="button button--secondary" href={SOCIAL.github}>View GitHub</a>
+      </div>
+    </div>
+    <div class="hero__diagram">
+      <MethodDiagram />
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="selected-work">
+    <div class="section-head">
+      <h2 id="selected-work">Selected work</h2>
+      <a href="/projects" class="meta">All projects</a>
+    </div>
+    <ul class="card-grid" role="list">
+      {projects.map((project) => <li><ProjectCard project={project} /></li>)}
     </ul>
   </section>
 
-  <!-- Rooms -->
-  <section class="section container">
-    <h2 class="section__heading">Rooms of the Lab</h2>
-    <div class="rooms-grid">
-      {roomsWithLatest.map(({ room, latestNote }) => (
-        <RoomCard room={room} latestNote={latestNote} />
-      ))}
+  <section class="section container" aria-labelledby="research-areas">
+    <div class="section-head">
+      <h2 id="research-areas">Research areas</h2>
+      <a href="/research" class="meta">Research agenda</a>
     </div>
+    <ul class="areas" role="list">
+      {AREAS.map((area) => (
+        <li>
+          <h3>{area.name}</h3>
+          <p>{area.scope}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="meta areas__note">Areas of ongoing study and research, not claims of complete mastery.</p>
   </section>
 
-  <!-- Featured -->
-  {featuredNotes.length > 0 && (
-    <section class="section container container--narrow">
-      <h2 class="section__heading">Featured</h2>
-      <div class="notes-list">
-        {featuredNotes.slice(0, 4).map((note) => (
-          <NoteCard note={note} />
-        ))}
+  {latestNotes.length > 0 && (
+    <section class="section container" aria-labelledby="latest-notes">
+      <div class="section-head">
+        <h2 id="latest-notes">Latest notes</h2>
+        <a href="/notes" class="meta">All notes</a>
       </div>
+      <ul class="row-list" role="list">
+        {latestNotes.map((note) => <li><NoteRow note={note} /></li>)}
+      </ul>
     </section>
   )}
 
-  <!-- Latest -->
-  <section class="section container container--narrow">
-    <h2 class="section__heading">Latest Notes</h2>
-    <div class="notes-list">
-      {latestNotes.map((note) => (
-        <NoteCard note={note} />
-      ))}
+  <section class="section container" aria-labelledby="method">
+    <div class="section-head">
+      <h2 id="method">Method</h2>
     </div>
-    <div class="section__more">
-      <a href="/notes" class="mono">All notes →</a>
-    </div>
-  </section>
-
-  <!-- Personal link -->
-  <section class="section container personal-link">
-    <p class="mono muted">
-      Personal site: <a href={SOCIAL.personal} target="_blank" rel="noopener noreferrer">alessandrobessi.com</a>
-    </p>
+    <ol class="method">
+      {METHOD.map((step) => <li>{step}</li>)}
+    </ol>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-xl);
-    border-bottom: 1px solid var(--color-border);
-    max-width: 800px;
-  }
-
-  .hero__name {
-    font-size: 4rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-md);
-    line-height: 1;
-  }
-
-  .hero__tagline {
-    font-size: 1.2rem;
-    color: var(--color-text-muted);
-    max-width: 55ch;
-    margin-bottom: var(--space-sm);
-  }
-
-  .hero__spine {
-    font-size: 0.82rem;
-    color: var(--color-text-faint);
-    max-width: 60ch;
-    margin-bottom: var(--space-md);
-  }
-
-  .hero__spectrum {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    padding: var(--space-md) 0 0;
-    margin: 0;
-    border-top: 1px solid var(--color-border-light);
-  }
-
-  .hero__spectrum li {
-    margin-bottom: 0;
-  }
-
-  .hero__spectrum a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.02em;
-    color: var(--color-text-muted);
-    text-decoration: none;
-  }
-
-  .hero__spectrum a:hover {
-    color: var(--color-text);
-  }
-
-  .hero__spectrum-dot {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 2px;
-    display: inline-block;
-  }
-
-  .section {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-lg);
-  }
-
-  .section__heading {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-text-faint);
-    margin-bottom: var(--space-lg);
-    font-weight: 400;
-  }
-
-  .rooms-grid {
+    padding-block: var(--space-7);
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--space-md);
+    gap: var(--space-6);
   }
+  .hero__text { max-width: 760px; }
+  .hero__text .lead { color: var(--muted); }
+  .hero__text .hero__intro { color: var(--text); }
+  .hero .actions { margin-top: var(--space-4); }
+  .hero__diagram { max-width: 860px; }
 
-  .notes-list {
-    display: flex;
-    flex-direction: column;
+  .areas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: var(--space-4);
   }
+  .areas li { margin: 0; padding-top: var(--space-3); border-top: 2px solid var(--accent); }
+  .areas h3 { margin-bottom: var(--space-2); }
+  .areas p { margin: 0; color: var(--muted); }
+  .areas__note { margin: var(--space-4) 0 0; }
 
-  .section__more {
-    margin-top: var(--space-md);
+  .method {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    max-width: var(--reading-max);
   }
-
-  .section__more a {
-    font-size: 0.82rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
+  .method li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.5em 1fr;
+    padding-block: var(--space-3);
+    border-bottom: var(--border-width) solid var(--border);
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.5;
   }
-
-  .section__more a:hover {
-    color: var(--color-text);
+  .method li:first-child { border-top: var(--border-width) solid var(--border); }
+  .method li::before {
+    content: counter(step);
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
-
-  .personal-link {
-    padding-top: var(--space-md);
-    border-top: 1px solid var(--color-border-light);
-  }
-
-  .personal-link p {
-    font-size: 0.78rem;
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 640px) {
-    .hero__name {
-      font-size: 2.75rem;
-    }
+  @media (max-width: 720px) {
+    .hero { padding-block: var(--space-6); gap: var(--space-5); }
   }
 </style>

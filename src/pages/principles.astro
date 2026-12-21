@@ -4,13 +4,19 @@ import '../styles/prose.css';
 ---
 
 <BaseLayout
-  title="Principles"
-  description="Why Bessi Labs exists — the method, the rooms, the standard, and the long experiment."
+  title="Principles (archive)"
+  description="The original statement of intent for Bessi Labs, preserved in the archive."
 >
-  <article class="container container--narrow principles">
-    <header class="principles-header">
-      <p class="mono muted principles-header__label">Principles</p>
+  <article class="container">
+    <header class="page-head">
+      <p class="meta"><a href="/archive">Archive</a></p>
       <h1>Why this lab exists.</h1>
+      <div class="notice reading">
+        <p>
+          This is the original 2026 statement of intent for Bessi Labs, preserved as written. The lab now focuses on
+          distributed systems and performance engineering; see <a href="/research">Research</a> and <a href="/about">About</a>.
+        </p>
+      </div>
     </header>
 
     <div class="prose">
@@ -148,28 +154,3 @@ import '../styles/prose.css';
     </div>
   </article>
 </BaseLayout>
-
-<style>
-  .principles {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-xl);
-  }
-
-  .principles-header {
-    margin-bottom: var(--space-lg);
-    padding-bottom: var(--space-lg);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .principles-header__label {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: var(--space-xs);
-  }
-
-  .principles-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 0;
-  }
-</style>

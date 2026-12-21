@@ -1,30 +1,31 @@
 ---
 import { getCollection, render } from 'astro:content';
 import NoteLayout from '../../layouts/NoteLayout.astro';
-import { noteSlug } from '../../lib/content';
+import { noteSlug, isEngineering } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const notes = await getCollection('notes');
-  return notes.map((note) => ({
-    params: { slug: noteSlug(note) },
-    props: { note },
-  }));
+  // Drafts are never built. Unlisted notes keep their URL but stay out of indexes.
+  const notes = (await getCollection('notes')).filter((n) => !n.data.draft);
+  return notes.map((note) => ({ params: { slug: noteSlug(note) }, props: { note } }));
 }
 
 const { note } = Astro.props;
 const { Content } = await render(note);
+const d = note.data;
 ---
 
 <NoteLayout
-  title={note.data.title}
-  date={note.data.date}
-  updated={note.data.updated}
-  room={note.data.room}
-  type={note.data.type}
-  tags={note.data.tags}
-  summary={note.data.summary}
-  status={note.data.status}
-  featured={note.data.featured}
+  title={d.title}
+  date={d.date}
+  updated={d.updated}
+  room={d.room}
+  type={d.type}
+  tags={d.tags}
+  summary={d.summary}
+  engineering={isEngineering(note)}
+  repository={d.repository}
+  commit={d.commit}
+  data={d.data}
 >
   <Content />
 </NoteLayout>

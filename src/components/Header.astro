@@ -1,24 +1,17 @@
 ---
-import { NAV, SITE } from '../lib/config';
-const { pathname } = Astro.url;
+import { NAV } from '../lib/config';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a href="/" class="site-header__name" aria-label={SITE.title + ' — home'}>
-      <span class="site-header__dot" aria-hidden="true"></span>Bessi Labs
-    </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <ul role="list">
+    <a href="/" class="wordmark">Bessi Labs</a>
+    <nav class="site-header__nav" aria-label="Primary">
+      <ul class="site-nav" role="list">
         {NAV.map(({ label, href }) => (
           <li>
-            <a
-              href={href}
-              class={pathname === href || pathname.startsWith(href + '/') ? 'active' : ''}
-              aria-current={pathname === href ? 'page' : undefined}
-            >
-              {label}
-            </a>
+            <a href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
           </li>
         ))}
       </ul>
@@ -28,82 +21,57 @@ const { pathname } = Astro.url;
 
 <style>
   .site-header {
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-md) 0;
-    position: sticky;
-    top: 0;
-    background-color: var(--color-bg);
-    z-index: 10;
+    background: var(--bg);
+    border-bottom: var(--border-width) solid var(--border);
   }
-
   .site-header__inner {
+    min-height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-md);
-  }
-
-  .site-header__name {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-text);
-    text-decoration: none;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .site-header__dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background-color: var(--color-accent);
-  }
-
-  .site-header__name:hover {
-    color: var(--color-accent-dark);
-  }
-
-  .site-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    gap: var(--space-md);
+    gap: var(--space-2) var(--space-4);
     flex-wrap: wrap;
   }
-
-  .site-nav a {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  .wordmark {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--text);
     text-decoration: none;
-    color: var(--color-text-muted);
-    transition: color var(--transition);
+    padding-block: var(--space-2);
   }
-
-  .site-nav a:hover,
-  .site-nav a.active {
-    color: var(--color-text);
+  .wordmark:hover { color: var(--accent); }
+  .site-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-1);
   }
-
-  .site-nav a.active {
-    color: var(--color-accent-dark);
+  .site-nav li { margin: 0; }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    font-size: 15px;
+    color: var(--muted);
+    text-decoration: none;
   }
+  .site-nav a:hover { color: var(--accent); text-decoration: underline; }
+  .site-nav a[aria-current='page'] {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .site-nav li:last-child a { padding-right: 0; }
 
-  @media (max-width: 640px) {
-    .site-header__inner {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-xs);
-    }
-
-    .site-nav ul {
-      gap: var(--space-sm);
-    }
+  @media (max-width: 560px) {
+    .site-header__inner { padding-block: var(--space-2); }
+    .site-header__nav { flex-basis: 100%; }
+    .site-nav { margin-left: calc(-1 * var(--space-2)); }
   }
 </style>

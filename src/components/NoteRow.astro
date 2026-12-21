@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { noteURL, typeLabel, formatDate } from '../lib/content';
+
+interface Props {
+  note: CollectionEntry<'notes'>;
+  showExcerpt?: boolean;
+}
+
+const { note, showExcerpt = true } = Astro.props;
+const { title, date, type, summary } = note.data;
+---
+
+<article class="note-row">
+  <p class="meta note-row__meta">
+    <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+    <span aria-hidden="true">·</span>
+    <span>{typeLabel(type)}</span>
+  </p>
+  <h3 class="note-row__title"><a href={noteURL(note)}>{title}</a></h3>
+  {showExcerpt && <p class="note-row__summary">{summary}</p>}
+</article>
+
+<style>
+  .note-row { padding-block: var(--space-4); }
+  .note-row__meta { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-1); }
+  .note-row__title { margin-bottom: var(--space-2); }
+  .note-row__title a { color: var(--text); text-decoration: none; }
+  .note-row__title a:hover { color: var(--accent); text-decoration: underline; }
+  .note-row__summary { margin: 0; max-width: var(--reading-max); color: var(--muted); }
+</style>

@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AREAS, QUESTIONS, AGENDA } from '../lib/research';
+---
+
+<BaseLayout
+  title="Research"
+  description="Bessi Labs studies the mechanisms that determine the correctness, performance, and reliability of software systems."
+>
+  <div class="container">
+    <header class="page-head">
+      <h1>Research</h1>
+      <p>Bessi Labs studies the mechanisms that determine the correctness, performance, and reliability of software systems.</p>
+    </header>
+
+    <div class="reading intro">
+      <p>
+        The research program combines systems programming, distributed systems, storage engineering, and experimental
+        performance analysis. All work is independent, and experiments use controlled laboratory workloads and synthetic data.
+      </p>
+    </div>
+
+    <section class="section" aria-labelledby="questions">
+      <h2 id="questions">Research questions</h2>
+      <ol class="reading questions">
+        {QUESTIONS.map((q) => <li>{q}</li>)}
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="areas">
+      <h2 id="areas">Areas</h2>
+      <ul class="row-list areas" role="list">
+        {AREAS.map((a) => (
+          <li>
+            <h3>{a.name}</h3>
+            <p>{a.scope}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="agenda">
+      <h2 id="agenda">Agenda <span class="planned">Planned</span></h2>
+      <p class="reading muted">
+        A planned direction for the next three years. It describes intent and sequencing, not completed work;
+        published evidence lives in <a href="/projects">Projects</a> and <a href="/notes">Notes</a>.
+      </p>
+      <ol class="row-list agenda" role="list">
+        {AGENDA.map((item) => (
+          <li>
+            <span class="agenda__year">{item.year}</span>
+            <div>
+              <h3>{item.theme}</h3>
+              <p>{item.scope}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="reports">
+      <h2 id="reports">How results are reported</h2>
+      <div class="reading">
+        <p>Experimental reports follow a fixed structure, so that each claim can be checked against its evidence:</p>
+        <ol>
+          <li>Question and hypothesis.</li>
+          <li>System and architecture; workload, assumptions, correctness and fault model.</li>
+          <li>Method: hardware, OS, tooling versions, dataset, seed, resource limits, repeats.</li>
+          <li>Results: labeled units, goodput, latency quantiles, timeouts, resources and variability where relevant.</li>
+          <li>Interpretation and alternatives.</li>
+          <li>Limitations.</li>
+          <li>Reproduction commands and source commit.</li>
+          <li>Next experiment.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro p { font-size: 19px; }
+  .section:first-of-type { border-top: var(--border-width) solid var(--border); }
+  .questions li { margin-bottom: var(--space-3); }
+  .areas li, .agenda li { padding-block: var(--space-4); }
+  .areas h3, .agenda h3 { margin-bottom: var(--space-1); }
+  .areas p, .agenda p { margin: 0; color: var(--muted); }
+  .agenda li { display: grid; grid-template-columns: 5em 1fr; gap: var(--space-3); }
+  .agenda__year { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); line-height: 1.35; font-size: 20px; }
+  .planned {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: var(--space-2);
+    padding: 0 var(--space-2);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+</style>

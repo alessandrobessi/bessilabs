@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, headingLevel = 'h3' } = Astro.props;
+const { title, summary, topics, github } = project.data;
+const Heading = headingLevel;
+---
+
+<a class="project-card" href={github}>
+  <Heading class="project-card__title">{title}</Heading>
+  <p class="project-card__summary">{summary}</p>
+  <p class="meta project-card__topics">{topics.join(' · ')}</p>
+  <span class="visually-hidden">(source on GitHub)</span>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: var(--space-4);
+    background: var(--surface);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .project-card:hover { border-color: var(--accent); text-decoration: none; }
+  .project-card:hover .project-card__title { color: var(--accent); text-decoration: underline; }
+  .project-card__title { font-size: 20px; line-height: 1.35; margin-bottom: var(--space-2); }
+  .project-card__summary { flex: 1; margin-bottom: var(--space-3); }
+  .project-card__topics { margin: 0; }
+</style>
