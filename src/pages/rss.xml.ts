@@ -4,7 +4,6 @@ import { SITE } from '../lib/config';
 import { noteURL, isListed, byDateDesc } from '../lib/content';
 import type { APIContext } from 'astro';
 
-// The feed keeps every listed note, including earlier non-engineering writing, so existing subscribers lose nothing.
 // Item links (and therefore GUIDs) stay on the original apex host the feed was first published with;
 // switching them to www would make feed readers re-deliver every item. The apex redirects to www.
 const FEED_ORIGIN = 'https://bessilabs.com';

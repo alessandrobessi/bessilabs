@@ -1,6 +1,5 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { ROOMS } from '../lib/rooms';
 import { typeLabel, formatDate } from '../lib/content';
 import '../styles/prose.css';
 
@@ -8,18 +7,15 @@ interface Props {
   title: string;
   date: Date;
   updated?: Date;
-  room: string;
   type: string;
   tags: string[];
   summary: string;
-  engineering: boolean;
   repository?: string;
   commit?: string;
   data?: string;
 }
 
-const { title, date, updated, room, type, tags, summary, engineering, repository, commit, data } = Astro.props;
-const roomData = ROOMS.find((r) => r.slug === room);
+const { title, date, updated, type, tags, summary, repository, commit, data } = Astro.props;
 const showUpdated = updated && updated.getTime() !== date.getTime();
 const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commit/${commit}` : undefined;
 ---
@@ -28,9 +24,7 @@ const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commi
   <article class="container note">
     <header class="note__head">
       <p class="meta note__crumb">
-        {engineering
-          ? <a href="/notes">Notes</a>
-          : roomData && <a href={`/rooms/${room}`}>{roomData.name}</a>}
+        <a href="/notes">Notes</a>
       </p>
       <h1 class="note__title">{title}</h1>
       <p class="lead note__summary">{summary}</p>
@@ -57,9 +51,7 @@ const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commi
     </div>
 
     <footer class="note__foot meta">
-      {engineering
-        ? <a href="/notes">All engineering notes</a>
-        : roomData && <a href={`/rooms/${room}`}>More from {roomData.name}</a>}
+      <a href="/notes">All notes</a>
     </footer>
   </article>
 </BaseLayout>

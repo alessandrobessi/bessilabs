@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NoteRow from '../../components/NoteRow.astro';
 import { getCollection } from 'astro:content';
-import { isListed, isEngineering, byDateDesc } from '../../lib/content';
+import { isListed, byDateDesc } from '../../lib/content';
 
-const notes = (await getCollection('notes')).filter((n) => isListed(n) && isEngineering(n)).sort(byDateDesc);
+const notes = (await getCollection('notes')).filter(isListed).sort(byDateDesc);
 ---
 
 <BaseLayout

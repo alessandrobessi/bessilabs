@@ -4,11 +4,11 @@ import NoteRow from '../components/NoteRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 import { SITE, SOCIAL } from '../lib/config';
-import { isListed, isEngineering, byDateDesc } from '../lib/content';
+import { isListed, byDateDesc } from '../lib/content';
 import { AREAS } from '../lib/research';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const latestNotes = (await getCollection('notes')).filter((n) => isListed(n) && isEngineering(n)).sort(byDateDesc).slice(0, 4);
+const latestNotes = (await getCollection('notes')).filter(isListed).sort(byDateDesc).slice(0, 4);
 
 ---
 

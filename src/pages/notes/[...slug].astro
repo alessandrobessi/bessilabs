@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import NoteLayout from '../../layouts/NoteLayout.astro';
-import { noteSlug, isEngineering } from '../../lib/content';
+import { noteSlug } from '../../lib/content';
 
 export async function getStaticPaths() {
   // Drafts are never built. Unlisted notes keep their URL but stay out of indexes.
@@ -18,11 +18,9 @@ const d = note.data;
   title={d.title}
   date={d.date}
   updated={d.updated}
-  room={d.room}
   type={d.type}
   tags={d.tags}
   summary={d.summary}
-  engineering={isEngineering(note)}
   repository={d.repository}
   commit={d.commit}
   data={d.data}

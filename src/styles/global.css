@@ -246,15 +246,3 @@ td.num, th.num, td[align="right"], th[align="right"] { text-align: right; }
 }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
-
-/* Notice box (e.g. on Principles) */
-.notice {
-  padding: var(--space-3) var(--space-4);
-  background: var(--surface);
-  border: var(--border-width) solid var(--border);
-  border-left: 2px solid var(--accent);
-  border-radius: var(--radius);
-  font-size: 15px;
-  color: var(--muted);
-}
-.notice p:last-child { margin-bottom: 0; }

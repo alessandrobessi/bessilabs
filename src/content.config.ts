@@ -1,17 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const roomSlug = z.enum([
-  'the-engine',
-  'the-board',
-  'the-ear',
-  'the-body',
-  'the-inner-lab',
-  'field-notes',
-]);
-
-// Legacy types are kept so historical notes keep their original metadata.
-// New engineering notes use: technical-note, experiment, paper-memo, adr.
+// Earlier notes use the legacy types (artifact, log, ...). New notes should use: technical-note, experiment, paper-memo, adr.
 export const NOTE_TYPES = [
   'technical-note',
   'experiment',
@@ -30,7 +20,8 @@ const notes = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    room: roomSlug,
+    // Legacy field from the former room structure; unused.
+    room: z.string().optional(),
     type: z.enum(NOTE_TYPES),
     tags: z.array(z.string()).default([]),
     summary: z.string(),

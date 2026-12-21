@@ -15,13 +15,6 @@ export function isListed(note: Note): boolean {
   return !note.data.draft && note.data.visibility === 'public';
 }
 
-const ENGINEERING_TYPES = new Set(['technical-note', 'experiment', 'paper-memo', 'adr']);
-
-/** Engineering notes: the Computation room plus any note using a research-note type. */
-export function isEngineering(note: Note): boolean {
-  return note.data.room === 'the-engine' || ENGINEERING_TYPES.has(note.data.type);
-}
-
 const TYPE_LABELS: Record<string, string> = {
   'technical-note': 'Technical note',
   experiment: 'Experiment',
