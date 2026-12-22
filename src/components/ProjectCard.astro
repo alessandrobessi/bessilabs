@@ -7,32 +7,23 @@ interface Props {
 }
 
 const { project, headingLevel = 'h3' } = Astro.props;
-const { title, summary, topics, github } = project.data;
+const { title, summary, topics, github, status } = project.data;
 const Heading = headingLevel;
+const statusLabel = { published: 'Public implementation', experimental: 'Experimental', historical: 'Historical' }[status] ?? status;
 ---
 
-<a class="project-card" href={github}>
-  <Heading class="project-card__title">{title}</Heading>
-  <p class="project-card__summary">{summary}</p>
-  <p class="meta project-card__topics">{topics.join(' · ')}</p>
-  <span class="visually-hidden">(source on GitHub)</span>
-</a>
+<article class="card project-card">
+  <span class="label">{statusLabel}</span>
+  <Heading class="project-card__title"><a href={github} rel="noopener">{title}</a></Heading>
+  <p class="project-card__summary muted">{summary}</p>
+  <ul class="tags" role="list" aria-label="Topics">
+    {topics.map((t: string) => <li>{t}</li>)}
+  </ul>
+</article>
 
 <style>
-  .project-card {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    padding: var(--space-4);
-    background: var(--surface);
-    border: var(--border-width) solid var(--border);
-    border-radius: var(--radius);
-    color: var(--text);
-    text-decoration: none;
-  }
-  .project-card:hover { border-color: var(--accent); text-decoration: none; }
-  .project-card:hover .project-card__title { color: var(--accent); text-decoration: underline; }
-  .project-card__title { font-size: 20px; line-height: 1.35; margin-bottom: var(--space-2); }
-  .project-card__summary { flex: 1; margin-bottom: var(--space-3); }
-  .project-card__topics { margin: 0; }
+  .project-card__title { margin: var(--space-xs) 0 var(--space-sm); }
+  .project-card__title a { color: var(--text); }
+  .project-card__title a:hover { color: var(--accent-dark); }
+  .project-card__summary { margin-bottom: var(--space-sm); }
 </style>

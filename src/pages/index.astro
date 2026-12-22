@@ -9,88 +9,137 @@ import { AREAS } from '../lib/research';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const latestNotes = (await getCollection('notes')).filter(isListed).sort(byDateDesc).slice(0, 4);
-
+const topics = ['Go', 'C', 'Linux', 'Networking', 'Valkey'];
 ---
 
 <BaseLayout>
-  <section class="container hero">
-    <div class="hero__text">
-      <p class="eyebrow">{SITE.tagline}</p>
-      <h1>{SITE.descriptor}</h1>
-      <p class="lead hero__intro">
-        An independent engineering laboratory dedicated to understanding how software systems behave under load, scale, and failure.
-      </p>
-      <p class="lead">I build systems, measure their behavior, and document what the evidence shows.</p>
-      <div class="actions">
-        <a class="button button--primary" href="/research">Explore research</a>
-        <a class="button button--secondary" href={SOCIAL.github}>View GitHub</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section container" aria-labelledby="selected-work">
-    <div class="section-head">
-      <h2 id="selected-work">Selected work</h2>
-      <a href="/projects" class="meta">All projects</a>
-    </div>
-    <ul class="card-grid" role="list">
-      {projects.map((project) => <li><ProjectCard project={project} /></li>)}
+  <section class="hero container" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="hero__name">Bessi Labs</h1>
+    <p class="hero__tagline">{SITE.descriptor}</p>
+    <p class="hero__description muted">
+      An independent engineering laboratory dedicated to understanding how software systems behave under load,
+      scale, and failure. I build systems, measure their behavior, and document what the evidence shows.
+    </p>
+    <ul class="tags hero__topics" role="list" aria-label="Technical topics">
+      {topics.map((t) => <li>{t}</li>)}
     </ul>
-  </section>
-
-  <section class="section container" aria-labelledby="research-areas">
-    <div class="section-head">
-      <h2 id="research-areas">Research areas</h2>
-      <a href="/research" class="meta">Research agenda</a>
-    </div>
-    <ul class="areas" role="list">
-      {AREAS.map((area) => (
-        <li>
-          <h3>{area.name}</h3>
-          <p>{area.scope}</p>
-        </li>
-      ))}
-    </ul>
-    <p class="meta areas__note">Areas of ongoing study and research, not claims of complete mastery.</p>
-  </section>
-
-  {latestNotes.length > 0 && (
-    <section class="section container" aria-labelledby="latest-notes">
-      <div class="section-head">
-        <h2 id="latest-notes">Latest notes</h2>
-        <a href="/notes" class="meta">All notes</a>
-      </div>
-      <ul class="row-list" role="list">
-        {latestNotes.map((note) => <li><NoteRow note={note} /></li>)}
+    <nav class="hero__links" aria-label="Primary links">
+      <ul role="list">
+        <li><a href="/research"><span class="hero__links-dot" aria-hidden="true"></span>Explore research</a></li>
+        <li><a href={SOCIAL.github} rel="noopener"><span class="hero__links-dot" aria-hidden="true"></span>View GitHub</a></li>
       </ul>
-    </section>
-  )}
+    </nav>
+  </section>
 
+  <div class="container">
+    <section class="section section--first" aria-labelledby="selected-work">
+      <div class="section-head">
+        <h2 id="selected-work">Selected work</h2>
+        <a href="/projects" class="arrow-link">All projects →</a>
+      </div>
+      <div class="work">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="research-areas">
+      <div class="section-head">
+        <h2 id="research-areas">Research areas</h2>
+        <a href="/research" class="arrow-link">Research agenda →</a>
+      </div>
+      <ul class="ruled" role="list">
+        {AREAS.map((area) => (
+          <li>
+            <h3>{area.name}</h3>
+            <p class="muted">{area.scope}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted areas__note">Areas of ongoing study and research, not claims of complete mastery.</p>
+    </section>
+
+    {latestNotes.length > 0 && (
+      <section class="section" aria-labelledby="latest-notes">
+        <div class="section-head">
+          <h2 id="latest-notes">Latest notes</h2>
+          <a href="/notes" class="arrow-link">All notes →</a>
+        </div>
+        <ul class="notes" role="list">
+          {latestNotes.map((note) => <li><NoteRow note={note} /></li>)}
+        </ul>
+      </section>
+    )}
+  </div>
 </BaseLayout>
 
 <style>
   .hero {
-    padding-block: var(--space-7);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--border);
   }
-  .hero__text { max-width: 760px; }
-  .hero__text .lead { color: var(--muted); }
-  .hero__text .hero__intro { color: var(--text); }
-  .hero .actions { margin-top: var(--space-4); }
 
-  .areas {
+  .hero__name { margin-bottom: var(--space-md); }
+
+  .hero__tagline {
+    font-size: 1.125rem;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.55;
+    max-width: 55ch;
+  }
+
+  .hero__description {
+    margin-bottom: var(--space-md);
+    max-width: 60ch;
+  }
+
+  .hero__topics { margin-bottom: var(--space-md); }
+
+  .hero__links ul {
     list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding: var(--space-md) 0 0;
     margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-    gap: var(--space-4);
+    border-top: 1px solid var(--border-light);
   }
-  .areas li { margin: 0; padding-top: var(--space-3); border-top: 2px solid var(--accent); }
-  .areas h3 { margin-bottom: var(--space-2); }
-  .areas p { margin: 0; color: var(--muted); }
-  .areas__note { margin: var(--space-4) 0 0; }
 
-  @media (max-width: 720px) {
-    .hero { padding-block: var(--space-6); }
+  .hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
   }
+
+  .hero__links a:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .hero__links-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background-color: var(--accent);
+    display: inline-block;
+  }
+
+  .work {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .ruled h3 { margin-bottom: 0.25rem; }
+  .areas__note { margin-top: var(--space-md); }
+
+  .notes { display: flex; flex-direction: column; gap: var(--space-md); }
 </style>

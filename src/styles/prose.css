@@ -1,21 +1,37 @@
-/* Long-form reading: notes and reports. */
-.prose { max-width: var(--reading-max); }
+/* Long-form reading: notes and reports. The global reset strips margins and
+   list markers, so prose restores them here. */
+.prose { max-width: 65ch; }
 
+.prose > * + * { margin-top: 1.1rem; }
 .prose > :first-child { margin-top: 0; }
 
 .prose h2,
 .prose h3,
 .prose h4 {
   position: relative;
-  scroll-margin-top: var(--space-4);
+  scroll-margin-top: 5rem;
 }
-.prose h2 { margin-top: var(--space-6); }
-.prose h3 { margin-top: var(--space-5); }
-.prose h4 { margin-top: var(--space-4); }
+
+/* In prose, h2 is a real heading rather than the mono section label. */
+.prose h2 {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--text);
+  margin: var(--space-lg) 0 0;
+}
+.prose h3 { margin-top: var(--space-md); }
+.prose h4 { margin-top: var(--space-md); }
+
+.prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--accent-light); }
+.prose a:hover { text-decoration-color: currentColor; }
 
 .prose .heading-anchor {
-  margin-left: var(--space-2);
-  color: var(--muted);
+  margin-left: var(--space-xs);
+  color: var(--faint);
   font-weight: 400;
   text-decoration: none;
   opacity: 0;
@@ -28,16 +44,33 @@
   .prose .heading-anchor { opacity: 0.6; }
 }
 
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { font-size: 1.0625rem; line-height: 1.75; }
+.prose li + li { margin-top: 0.35rem; }
+.prose li::marker { color: var(--faint); }
 .prose li > ul,
-.prose li > ol { margin-top: var(--space-1); margin-bottom: 0; }
+.prose li > ol { margin-top: 0.35rem; }
 
-.prose img { border-radius: var(--radius); border: var(--border-width) solid var(--border); }
+.prose blockquote {
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+}
 
-/* Code, tables and figures may use the full container width. */
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-light);
+  margin-block: var(--space-lg);
+}
+
+.prose img { border-radius: var(--radius-md); border: 1px solid var(--border); }
+
 .prose pre,
 .prose table,
 .prose figure {
-  margin-block: var(--space-4);
+  margin-block: var(--space-md);
 }
 
 /* Tables scroll horizontally on narrow screens instead of overflowing the page. */
@@ -48,19 +81,18 @@
   -webkit-overflow-scrolling: touch;
 }
 
-.prose figure { margin-inline: 0; }
 .prose figcaption {
-  margin-top: var(--space-2);
-  font-size: 14px;
-  line-height: 1.5;
+  margin-top: var(--space-xs);
+  font-size: 0.85rem;
+  line-height: 1.55;
   color: var(--muted);
 }
 
 .prose .footnotes {
-  margin-top: var(--space-6);
-  padding-top: var(--space-3);
-  border-top: var(--border-width) solid var(--border);
-  font-size: 14px;
-  line-height: 1.5;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-light);
+  font-size: 0.85rem;
   color: var(--muted);
 }
+.prose .footnotes li { font-size: inherit; }

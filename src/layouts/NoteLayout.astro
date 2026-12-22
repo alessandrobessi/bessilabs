@@ -23,11 +23,9 @@ const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commi
 <BaseLayout title={title} description={summary} ogType="article" articleDate={date} articleModified={updated}>
   <article class="container note">
     <header class="note__head">
-      <p class="meta note__crumb">
-        <a href="/notes">Notes</a>
-      </p>
+      <a href="/notes" class="arrow-link note__crumb">← Notes</a>
       <h1 class="note__title">{title}</h1>
-      <p class="lead note__summary">{summary}</p>
+      <p class="muted note__summary">{summary}</p>
       <dl class="facts note__facts">
         <dt>Published</dt>
         <dd><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, 'long')}</time></dd>
@@ -50,31 +48,29 @@ const commitURL = repository && commit ? `${repository.replace(/\/$/, '')}/commi
       <slot />
     </div>
 
-    <footer class="note__foot meta">
-      <a href="/notes">All notes</a>
+    <footer class="note__foot">
+      <a href="/notes" class="arrow-link">← All notes</a>
     </footer>
   </article>
 </BaseLayout>
 
 <style>
-  .note { padding-top: var(--space-7); }
   .note__head {
-    max-width: var(--reading-max);
-    margin-bottom: var(--space-6);
-    padding-bottom: var(--space-5);
-    border-bottom: var(--border-width) solid var(--border);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--border);
   }
-  .note__crumb { margin-bottom: var(--space-3); }
-  .note__title { margin-bottom: var(--space-3); }
-  .note__summary { color: var(--muted); margin-bottom: var(--space-4); }
-  .note__facts { margin: 0; }
+  .note__crumb { display: inline-block; margin-bottom: var(--space-md); }
+  .note__title {
+    font-size: clamp(2.25rem, 5.5vw, 3.25rem);
+    line-height: 1.05;
+    margin-bottom: var(--space-md);
+  }
+  .note__summary { font-size: 1.125rem; line-height: 1.6; margin-bottom: var(--space-md); max-width: 60ch; }
   .note__foot {
-    max-width: var(--reading-max);
-    margin-top: var(--space-6);
-    padding-top: var(--space-4);
-    border-top: var(--border-width) solid var(--border);
-  }
-  @media (max-width: 720px) {
-    .note { padding-top: var(--space-6); }
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border-light);
   }
 </style>

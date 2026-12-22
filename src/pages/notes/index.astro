@@ -18,6 +18,11 @@ const notes = (await getCollection('notes')).filter(isListed).sort(byDateDesc);
     </header>
     {notes.length === 0
       ? <p class="muted">No engineering notes have been published yet.</p>
-      : <ul class="row-list" role="list">{notes.map((note) => <li><NoteRow note={note} /></li>)}</ul>}
+      : <section class="section section--list"><ul class="notes" role="list">{notes.map((note) => <li><NoteRow note={note} /></li>)}</ul></section>}
   </div>
 </BaseLayout>
+
+<style>
+  .section--list { border-top: 0; }
+  .notes { display: flex; flex-direction: column; gap: var(--space-md); }
+</style>

@@ -25,12 +25,12 @@ const groups = [
       return items.length > 0 && (
         <section class="section" aria-labelledby={`group-${status}`}>
           <h2 id={`group-${status}`}>{title}</h2>
-          <p class="muted reading">{blurb}</p>
-          <ul class="row-list" role="list">
+          <p class="muted blurb">{blurb}</p>
+          <ul class="ruled" role="list">
             {items.map(({ data }) => (
               <li class="project">
-                <h3><a href={data.github}>{data.title}</a></h3>
-                <p class="project__summary">{data.summary}</p>
+                <h3><a href={data.github} rel="noopener">{data.title}</a></h3>
+                <p class="project__summary muted">{data.summary}</p>
                 <dl class="facts">
                   <dt>Topics</dt><dd>{data.topics.join(', ')}</dd>
                   <dt>Source</dt><dd><a href={data.github}>{data.github.replace('https://', '')}</a></dd>
@@ -47,9 +47,10 @@ const groups = [
 </BaseLayout>
 
 <style>
-  .section:first-of-type { border-top: var(--border-width) solid var(--border); }
-  .project { padding-block: var(--space-4); }
-  .project h3 { margin-bottom: var(--space-2); }
-  .project__summary { max-width: var(--reading-max); }
-  .project .facts { margin: 0; }
+  .page-head + .section { border-top: 0; }
+  .blurb { margin-bottom: var(--space-md); }
+  .project h3 { margin-bottom: 0.25rem; }
+  .project h3 a { color: var(--text); }
+  .project h3 a:hover { color: var(--accent-dark); }
+  .project__summary { margin-bottom: var(--space-sm); max-width: 60ch; }
 </style>

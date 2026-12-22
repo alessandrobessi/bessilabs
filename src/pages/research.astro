@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AREAS, QUESTIONS, AGENDA } from '../lib/research';
+import '../styles/prose.css';
 ---
 
 <BaseLayout
@@ -13,23 +14,23 @@ import { AREAS, QUESTIONS, AGENDA } from '../lib/research';
       <p>Bessi Labs studies the mechanisms that determine the correctness, performance, and reliability of software systems.</p>
     </header>
 
-    <div class="reading intro">
+    <section class="section section--intro">
       <p>
         The research program combines systems programming, distributed systems, storage engineering, and experimental
         performance analysis. All work is independent, and experiments use controlled laboratory workloads and synthetic data.
       </p>
-    </div>
+    </section>
 
     <section class="section" aria-labelledby="questions">
       <h2 id="questions">Research questions</h2>
-      <ol class="reading questions">
+      <ol class="ruled questions">
         {QUESTIONS.map((q) => <li>{q}</li>)}
       </ol>
     </section>
 
     <section class="section" aria-labelledby="areas">
       <h2 id="areas">Areas</h2>
-      <ul class="row-list areas" role="list">
+      <ul class="ruled areas" role="list">
         {AREAS.map((a) => (
           <li>
             <h3>{a.name}</h3>
@@ -41,18 +42,16 @@ import { AREAS, QUESTIONS, AGENDA } from '../lib/research';
 
     <section class="section" aria-labelledby="agenda">
       <h2 id="agenda">Agenda <span class="planned">Planned</span></h2>
-      <p class="reading muted">
+      <p class="muted agenda__intro">
         A planned direction for the next three years. It describes intent and sequencing, not completed work;
         published evidence lives in <a href="/projects">Projects</a> and <a href="/notes">Notes</a>.
       </p>
-      <ol class="row-list agenda" role="list">
+      <ol class="ruled agenda" role="list">
         {AGENDA.map((item) => (
           <li>
-            <span class="agenda__year">{item.year}</span>
-            <div>
-              <h3>{item.theme}</h3>
-              <p>{item.scope}</p>
-            </div>
+            <span class="label">{item.year}</span>
+            <h3>{item.theme}</h3>
+            <p>{item.scope}</p>
           </li>
         ))}
       </ol>
@@ -60,7 +59,7 @@ import { AREAS, QUESTIONS, AGENDA } from '../lib/research';
 
     <section class="section" aria-labelledby="reports">
       <h2 id="reports">How results are reported</h2>
-      <div class="reading">
+      <div class="prose">
         <p>Experimental reports follow a fixed structure, so that each claim can be checked against its evidence:</p>
         <ol>
           <li>Question and hypothesis.</li>
@@ -78,25 +77,17 @@ import { AREAS, QUESTIONS, AGENDA } from '../lib/research';
 </BaseLayout>
 
 <style>
-  .intro p { font-size: 19px; }
-  .section:first-of-type { border-top: var(--border-width) solid var(--border); }
-  .questions li { margin-bottom: var(--space-3); }
-  .areas li, .agenda li { padding-block: var(--space-4); }
-  .areas h3, .agenda h3 { margin-bottom: var(--space-1); }
-  .areas p, .agenda p { margin: 0; color: var(--muted); }
-  .agenda li { display: grid; grid-template-columns: 5em 1fr; gap: var(--space-3); }
-  .agenda__year { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); line-height: 1.35; font-size: 20px; }
+  .section--intro { border-top: 0; }
+  .questions li p, .questions li { font-size: 1.0625rem; line-height: 1.75; }
+  .areas h3, .agenda h3 { margin: 0.25rem 0; }
+  .areas p, .agenda p { color: var(--muted); }
+  .agenda__intro { margin-bottom: var(--space-md); max-width: 60ch; }
   .planned {
     display: inline-block;
-    vertical-align: middle;
-    margin-left: var(--space-2);
-    padding: 0 var(--space-2);
-    border: var(--border-width) solid var(--border);
-    border-radius: var(--radius);
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.6;
-    letter-spacing: 0;
+    margin-left: var(--space-xs);
+    padding: 0 0.4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
     color: var(--muted);
   }
 </style>

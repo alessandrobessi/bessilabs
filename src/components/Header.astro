@@ -6,13 +6,13 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a href="/" class="wordmark">Bessi Labs</a>
-    <nav class="site-header__nav" aria-label="Primary">
-      <ul class="site-nav" role="list">
+    <a href="/" class="site-header__name" aria-label="Bessi Labs — home">
+      <span class="site-header__dot" aria-hidden="true"></span>Bessi Labs
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul role="list">
         {NAV.map(({ label, href }) => (
-          <li>
-            <a href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
-          </li>
+          <li><a href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</a></li>
         ))}
       </ul>
     </nav>
@@ -21,57 +21,74 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
 <style>
   .site-header {
-    background: var(--bg);
-    border-bottom: var(--border-width) solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-md) 0;
+    position: sticky;
+    top: 0;
+    background-color: var(--bg);
+    z-index: 10;
   }
+
   .site-header__inner {
-    min-height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-2) var(--space-4);
-    flex-wrap: wrap;
+    gap: var(--space-md);
   }
-  .wordmark {
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.2;
+
+  .site-header__name {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
     color: var(--text);
     text-decoration: none;
-    padding-block: var(--space-2);
-  }
-  .wordmark:hover { color: var(--accent); }
-  .site-nav {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-1);
-  }
-  .site-nav li { margin: 0; }
-  .site-nav a {
+    letter-spacing: -0.01em;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 var(--space-2);
-    font-size: 15px;
-    color: var(--muted);
+    gap: 0.5rem;
+  }
+
+  .site-header__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--accent);
+  }
+
+  .site-header__name:hover {
+    color: var(--accent-dark);
     text-decoration: none;
   }
-  .site-nav a:hover { color: var(--accent); text-decoration: underline; }
+
+  .site-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .site-nav a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color var(--transition);
+  }
+
+  .site-nav a:hover,
   .site-nav a[aria-current='page'] {
     color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+    text-decoration: none;
   }
-  .site-nav li:last-child a { padding-right: 0; }
 
-  @media (max-width: 560px) {
-    .site-header__inner { padding-block: var(--space-2); }
-    .site-header__nav { flex-basis: 100%; }
-    .site-nav { margin-left: calc(-1 * var(--space-2)); }
+  @media (max-width: 600px) {
+    .site-nav ul {
+      gap: var(--space-sm);
+    }
   }
 </style>
